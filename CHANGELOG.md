@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## [2026-12-12] — Free Resources: Apps Script URL Configuration Check
+
+### Summary
+Ruled out an outdated Apps Script URL as the cause of the `claude-video-editor` "Unknown resource." failures. The frontend, local env, Netlify build config and live production bundle all use the intended deployment (`AKfycbyWIe2B…E-og/exec`). That deployment itself is serving a `Code.gs` version without `claude-video-editor`, so the fix is still to publish a new version of that existing deployment. No files other than this changelog changed.
+
+### Verification
+- `.env`, `netlify.toml` (`[build.environment]`), the local `dist` build and the live `https://malikstewart.com/assets/index-*.js` bundle each contain exactly one Apps Script URL, the intended one. Both resource pages go through `claimResource.ts`, the only caller, so they share it.
+- `claude-video-editor` matches across `resources.ts`, `VideoEditorGuidePage.tsx` (`ResourceForm` sends `resource.id`) and `Code.gs`.
+- The intended URL still returns `{"ok":false,"error":"Unknown resource."}` for `claude-video-editor`, the same as for an invalid id. These requests are rejected before any Sheet write.
+- `npm run build` passes.
+
 ## [2026-12-12] — Free Resources: Video Editor Claim Failure Diagnosis
 
 ### Summary
