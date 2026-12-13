@@ -18,3 +18,5 @@ export { default as FreeStuffHero } from "./FreeStuffHero";
 export { default as FreeStuffResources } from "./FreeStuffResources";
 export { default as AiHarnessHero } from "./AiHarnessHero";
 export { default as AiHarnessForm } from "./AiHarnessForm";
+export { default as ResourceHero } from "./ResourceHero";
+export { default as ResourceForm } from "./ResourceForm";

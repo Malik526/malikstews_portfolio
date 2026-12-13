@@ -1,7 +1,8 @@
 /**
  * Button.tsx
  * Reusable button primitive with two variants: "primary" (filled navy) and "outline" (bordered).
- * Props: label, href (optional — renders <a> if present), variant, onClick, icon (Material Symbol name)
+ * Props: label, href (optional — renders <a> if present), variant, onClick, icon (Material Symbol name),
+ * newTab (open a same-site href, e.g. a PDF, in a new tab; external http links always do)
  */
 
 import React from "react";
@@ -13,6 +14,7 @@ interface ButtonProps {
   icon?: string;
   onClick?: () => void;
   className?: string;
+  newTab?: boolean;
 }
 
 // Renders a filled primary button or an outlined secondary button
@@ -23,6 +25,7 @@ const Button: React.FC<ButtonProps> = ({
   icon,
   onClick,
   className = "",
+  newTab = false,
 }) => {
   const base =
     "inline-flex items-center gap-2 px-8 py-3 rounded-lg font-body-md transition-all duration-200 active:scale-95 cursor-pointer";
@@ -41,13 +44,13 @@ const Button: React.FC<ButtonProps> = ({
 
   // Render anchor if href provided, otherwise button
   if (href) {
-    const isExternal = href.startsWith("http");
+    const opensNewTab = newTab || href.startsWith("http");
 
     return (
       <a
         href={href}
-        target={isExternal ? "_blank" : undefined}
-        rel={isExternal ? "noopener noreferrer" : undefined}
+        target={opensNewTab ? "_blank" : undefined}
+        rel={opensNewTab ? "noopener noreferrer" : undefined}
         onClick={onClick}
         className={`${styles} ${className}`}
       >

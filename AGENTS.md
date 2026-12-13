@@ -23,7 +23,9 @@ Customer-facing, GTM, and sales experience should support the engineering story 
 - `public/videos/featured/{project-slug}/demo.mp4` is the expected path convention for featured project demo videos.
 - `public/assets/images/` contains portfolio image assets.
 - `src/pages/FreeStuffPage.tsx` and `src/pages/AiHarnessPage.tsx` assemble the `/free-stuff` resource library and its first resource's landing page.
-- `src/lib/resources.ts` is the canonical list of free resources, including each resource's post-claim `accessUrl`; add an entry there (and a matching `RESOURCES` entry in `free-stuff/google-apps-script/Code.gs`) to add a new resource.
+- `src/lib/resources.ts` is the canonical list of free resources, including each resource's post-claim `accessUrl`; add an entry there (and a matching `RESOURCES` entry in `free-stuff/google-apps-script/Code.gs`, then redeploy the Apps Script) to add a new resource.
+- Resource landing pages compose the shared `ResourceHero` and `ResourceForm` sections with copy from a route-specific content file (e.g. `src/lib/videoEditorContent.ts`); reuse them rather than copying a page's form.
+- `src/pages/VideoEditorGuidePage.tsx` assembles `/free-stuff/claude-video-editor`, the lead capture for the "Turn Claude Code into your video editor" PDF guide, served from `public/downloads/claude-code-video-editor.pdf` after a confirmed claim. That PDF is built in the video-studio repo (`work/guide/`); replace the file here when the guide changes.
 - `src/lib/claimResource.ts` submits free-resource form claims to a Google Apps Script Web App that writes to a Google Sheet — see `free-stuff/google-apps-script/README.md` for setup.
 - The AI Engineering Harness is distributed only from its GitHub repository (`AI_HARNESS_REPO_URL` in `src/lib/resources.ts`). The site owns the lead capture; GitHub owns distribution. Do not reintroduce a packaged copy (ZIP or Markdown bundle) of the harness on this site.
 - `free-stuff/ai-harness/` is the archived v1 Markdown package source. It is no longer built or served and is kept only as history.

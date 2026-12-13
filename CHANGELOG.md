@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## [2026-12-12] — Free Resource: Claude Code Video Editor Guide
+
+### Summary
+New lead-capture page at `/free-stuff/claude-video-editor` for the "Turn Claude Code into your video editor" PDF guide. It uses the existing name + email → Google Apps Script → Google Sheet flow; after a confirmed claim the success state opens the PDF in a new tab. The guide also appears as a second card in the `/free-stuff` library. The AI Engineering Harness page looks and behaves the same; its form and hero now run on shared components.
+
+### Changes
+- `src/components/sections/ResourceForm.tsx` and `ResourceHero.tsx`: shared lead-capture form and intro, extracted from the AI Harness versions without behavior changes (validation, retry-safe claim, in-flight duplicate guard, focus on success, CTA only after `ok: true`). `AiHarnessForm.tsx` and `AiHarnessHero.tsx` now wrap them with the harness copy.
+- `src/components/ui/Button.tsx`: optional `newTab` prop to open a same-site link (the PDF) in a new tab.
+- `src/lib/videoEditorContent.ts`, `src/pages/VideoEditorGuidePage.tsx`, the `/free-stuff/claude-video-editor` route in `src/App.tsx`, and a `claude-video-editor` entry in `src/lib/resources.ts` (`accessUrl` `/downloads/claude-code-video-editor.pdf`).
+- `public/downloads/claude-code-video-editor.pdf`: the 5-page guide, built in the video-studio repo.
+- `free-stuff/google-apps-script/Code.gs`: `claude-video-editor` added to `RESOURCES`. **The Apps Script must be redeployed** (paste `Code.gs`, Manage deployments → New version) before the live form accepts this resource; until then claims for it are rejected as "Unknown resource". The `ai-harness` entry is unchanged.
+- `AGENTS.md`, `free-stuff/google-apps-script/README.md`, `resources.ts` comments: documented the shared components and that a document written for this site is delivered from `public/downloads/` (software stays on GitHub).
+
+### Verification
+- `npm run build` (tsc for app and node configs, then vite build) passes; the PDF ships at `dist/downloads/claude-code-video-editor.pdf`. The repo has no lint or test scripts.
+- Browser run of a build whose `VITE_APPS_SCRIPT_URL` pointed at a local mock of `Code.gs`, so no test leads reached the production Sheet: an empty submit shows "Enter your name." and sends nothing; a valid claim sends `name`/`email`/`resourceId: "claude-video-editor"`, then shows "You're in." with focus on it and an "Open the PDF guide" link to `/downloads/claude-code-video-editor.pdf` (new tab, `noopener`); the PDF is served (200, `application/pdf`, a valid PDF). The AI Harness page is unchanged: the same email gets "You're already on the list.", both notes, and the GitHub link in a new tab. `/free-stuff` lists both resources. No horizontal overflow at 375 px.
+- Not verified: a live claim against the production Apps Script, which needs the `Code.gs` redeploy first.
+
 ## [2026-10-29] — Content Update: Experience Order and GTM Section Removal
 
 ### Summary

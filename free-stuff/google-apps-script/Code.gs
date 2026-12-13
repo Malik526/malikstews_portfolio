@@ -14,6 +14,7 @@
 // only ever sends an id; an id missing here is rejected rather than trusted.
 var RESOURCES = {
   "ai-harness": "AI Coding Harness",
+  "claude-video-editor": "Claude Code Video Editor Guide",
 };
 
 var SHEET_NAME = "Subscribers";

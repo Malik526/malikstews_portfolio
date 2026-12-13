@@ -8,8 +8,10 @@
  * truth the Apps Script Web App validates against.
  *
  * `accessUrl` is where the success state sends someone after their claim is
- * confirmed. Resources are delivered from their canonical home (e.g. a GitHub
- * repository), not from a packaged copy hosted on this site.
+ * confirmed. Resources are delivered from their canonical home: software from
+ * its GitHub repository (never a packaged copy hosted on this site), and a
+ * document written for this site, like the video-editor PDF guide, from
+ * public/downloads/.
  */
 
 export interface Resource {
@@ -34,6 +36,15 @@ export const resources: Resource[] = [
     href: "/free-stuff/ai-harness",
     ctaLabel: "Get the Harness",
     accessUrl: AI_HARNESS_REPO_URL,
+  },
+  {
+    id: "claude-video-editor",
+    name: "Turn Claude Code Into Your Video Editor",
+    description:
+      "A step-by-step PDF guide: install Claude Code, let it set up ffmpeg and Whisper, and use three copy-paste prompts to cut, caption and export your talking-head videos.",
+    href: "/free-stuff/claude-video-editor",
+    ctaLabel: "Get the Guide",
+    accessUrl: "/downloads/claude-code-video-editor.pdf",
   },
 ];
 
