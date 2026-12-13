@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## [2026-12-12] — Free Resources: Video Editor Claim Failure Diagnosis
+
+### Summary
+Claims for `claude-video-editor` failed with `CLAIM FAILURE: Unknown resource.` because the live Apps Script deployment is stale, not because the code is wrong. The frontend sends `{name, email, resourceId: "claude-video-editor"}`, which matches `resources.ts` and the repo's `Code.gs`. The deployed Web App still runs a version whose `RESOURCES` map has no `claude-video-editor`, so it rejects the claim before touching the Sheet. The fix is the `Code.gs` redeploy the entry below already called for. No application code or Sheet schema changed.
+
+### Changes
+- `free-stuff/google-apps-script/README.md`: added that saving without **New version** leaves `/exec` on the old code, and an "Unknown resource." troubleshooting section that says to redeploy rather than loosen validation.
+
+### Verification
+- Live endpoint, using requests that cannot write a row: a bogus `resourceId` and `claude-video-editor` both return `{"ok":false,"error":"Unknown resource."}`, which confirms the deployed `RESOURCES` map is missing the new id.
+- Repo `Code.gs` run against a mock Sheet: a new subscriber is created with one row and matching Created At / Last Downloaded At; an existing subscriber claiming another resource gets it appended to `Resources` with Created At unchanged; re-claiming the same resource only refreshes Last Downloaded At; an unknown id or a wrong field name (`slug`) is rejected without a write; an internal Sheet failure returns `ok:false`.
+- `claimResource.ts` against mocked responses: payload keys are `name`, `email`, `resourceId`; an `{ok:false}` rejection is returned once without retry; HTTP errors, network errors and unparseable bodies are retried once and then thrown. `ResourceForm` shows success only on `ok:true`.
+- Not yet verified: a live successful `claude-video-editor` claim, which needs the redeploy.
+
 ## [2026-12-12] — Free Resource: Claude Code Video Editor Guide
 
 ### Summary

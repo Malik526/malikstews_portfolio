@@ -30,6 +30,23 @@ into the Apps Script editor. After changing `Code.gs`:
 2. **Deploy → Manage deployments → edit (pencil) → New version → Deploy.**
 3. The Web App URL stays the same, so no env var change is needed.
 
+Saving in the editor is not enough: the `/exec` URL keeps serving the version
+selected in the deployment until you pick **New version** and deploy. Paste
+into the Apps Script project bound to the production Sheet, and edit the
+existing deployment rather than creating a new one, which would get a
+different URL.
+
+### Troubleshooting: "Unknown resource."
+
+If a claim fails in the browser console with
+`<id> claim rejected by Apps Script (CLAIM FAILURE): Unknown resource.`, the
+frontend sent a `resourceId` that the **deployed** `RESOURCES` map lacks. If
+the id is in this folder's `Code.gs` and in `src/lib/resources.ts`, the live
+deployment is stale: redeploy as above. Don't loosen the `RESOURCES` check to
+make the error go away. After redeploying, submit one real claim for the new
+resource and confirm its row in the Sheet. A probe can't test the resource
+check without writing, because `doPost` validates the name and email first.
+
 ## Adding a new resource
 
 1. Add the resource's `id` and `RESOURCES[id]` display name to `Code.gs`,
